@@ -1,12 +1,14 @@
-#include "string.h"
-#include "iostream"
+#include <iostream>
+#include <string>
+
+using namespace std;
 
 /*************************************************************************
                            Trajet  -  description
                              -------------------
-    début                : 2026116
+    début                : 2026116g
     e-mail               : xavier.lacroix@insa-lyon.fr 
-                           carlos.ghosn@insa-lyon.fr
+                           clementine.ghosn@insa-lyon.fr
 *************************************************************************/
 
 //-------- Interface de la classe <Trajet> (fichier Trajet.h) ------------
@@ -47,11 +49,6 @@ public:
     //
 
 
-    Trajet ( );
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
 
     virtual ~Trajet ( );
     // Mode d'emploi :
@@ -67,7 +64,6 @@ protected:
 //----------------------------------------------------- Attributs protégés
     string villeA;
     string villeB;
-    string ligne_t;
     int id;
     int* last_id;
 };
