@@ -1,0 +1,4 @@
+#ignore les éxecutables
+*.o
+compiled/
+build/
