@@ -2,10 +2,10 @@
 CXX = c++
 
 # Options de compilation communes.
-CXXFLAGS = -std=c++17
+CXXFLAGS = -std=c++17 -Isrc
 
-# Tous les fichiers .cpp presents dans ce dossier sont inclus.
-SOURCES = $(wildcard *.cpp)
+# Tous les fichiers .cpp sont inclus.
+SOURCES = $(wildcard src/*.cpp) main.cpp
 
 .PHONY: test warnings exe
 
