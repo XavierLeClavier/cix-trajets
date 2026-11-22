@@ -1,19 +1,22 @@
 #include <iostream>
 #include <string>
+#include "Trajet.h"
 
 using namespace std;
+
 
 /*************************************************************************
                            Trajet  -  description
                              -------------------
-    début                : 2026116g
+    début                : 2026116
     e-mail               : xavier.lacroix@insa-lyon.fr 
                            clementine.ghosn@insa-lyon.fr
+                           ines.pinton@insa-lyon.fr
 *************************************************************************/
 
 //-------- Interface de la classe <Trajet> (fichier Trajet.h) ------------
-#if ! defined ( Trajet_H )
-#define Trajet_H
+#if ! defined ( TrajetSimple_H )
+#define TrajetSimple_H
 
 //--------------------------------------------------- Interfaces utilisées
 
@@ -22,12 +25,12 @@ using namespace std;
 //------------------------------------------------------------------ Types
 
 //------------------------------------------------------------------------
-// Rôle de la classe <Trajet>
+// Rôle de la classe <TrajetSimple>
 // La classe trajet crée un trajet à partir d'une ville de départ A et d'une ville d'arrivée B. 
 //
 //------------------------------------------------------------------------
 
-class Trajet 
+class TrajetSimple : public Trajet 
 {
 //----------------------------------------------------------------- PUBLIC
 
@@ -42,15 +45,15 @@ public:
 
 
 //-------------------------------------------- Constructeurs - destructeur
-    Trajet ( string _villeA, string _villeB, string _ligne_t);
+    TrajetSimple (string _ligne_t);
     // Mode d'emploi :
     // 
     // Contrat :
     //
 
 
-
-    virtual ~Trajet ( );
+    
+    virtual ~TrajetSimple ( );
     // Mode d'emploi :
     //
     // Contrat :
@@ -62,13 +65,10 @@ protected:
 //----------------------------------------------------- Méthodes protégées
 
 //----------------------------------------------------- Attributs protégés
-    string villeA;
-    string villeB;
-    int id;
-    int* last_id;
+    string ligne_t;
 };
 
 //-------------------------------- Autres définitions dépendantes de <Trajet>
 
-#endif // Trajet_H
+#endif // TrajetSimple_H
 

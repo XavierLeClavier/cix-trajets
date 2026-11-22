@@ -1,21 +1,19 @@
-#include <iostream>
 #include <string>
-#include "Trajet.h"
 
 using namespace std;
-
 
 /*************************************************************************
                            Trajet  -  description
                              -------------------
     début                : 2026116
-    e-mail               : xavier.lacroix@insa-lyon.fr 
-                           carlos.ghosn@insa-lyon.fr
+    e-mail               : xavier.lacroix@insa-lyon.fr
+                           clementine.ghosn@insa-lyon.fr
+                           ines.pinton@insa-lyon.fr
 *************************************************************************/
 
 //-------- Interface de la classe <Trajet> (fichier Trajet.h) ------------
-#if ! defined ( TrajetSimple_H )
-#define TrajetSimple_H
+#if !defined(Trajet_H)
+#define Trajet_H
 
 //--------------------------------------------------- Interfaces utilisées
 
@@ -24,50 +22,48 @@ using namespace std;
 //------------------------------------------------------------------ Types
 
 //------------------------------------------------------------------------
-// Rôle de la classe <TrajetSimple>
-// La classe trajet crée un trajet à partir d'une ville de départ A et d'une ville d'arrivée B. 
+// Rôle de la classe <Trajet>
+// La classe trajet crée un trajet à partir d'une ville de départ A et d'une ville d'arrivée B.
 //
 //------------------------------------------------------------------------
 
-class TrajetSimple : public Trajet 
+class Trajet
 {
-//----------------------------------------------------------------- PUBLIC
+    //----------------------------------------------------------------- PUBLIC
 
 public:
-//----------------------------------------------------- Méthodes publiques
+    //----------------------------------------------------- Méthodes publiques
     // type Méthode ( liste des paramètres );
     // Mode d'emploi :
     //
     // Contrat :
     //
 
-
-
-//-------------------------------------------- Constructeurs - destructeur
-    TrajetSimple (string _ligne_t);
-    // Mode d'emploi :
-    // 
-    // Contrat :
-    //
-
-
-    
-    virtual ~TrajetSimple ( );
+    //-------------------------------------------- Constructeurs - destructeur
+    Trajet(string _villeA, string _villeB, string _ligne_t);
     // Mode d'emploi :
     //
     // Contrat :
     //
 
-//------------------------------------------------------------------ PRIVE
+    virtual ~Trajet();
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+
+    //------------------------------------------------------------------ PRIVE
 
 protected:
-//----------------------------------------------------- Méthodes protégées
+    //----------------------------------------------------- Méthodes protégées
 
-//----------------------------------------------------- Attributs protégés
-    string ligne_t;
+    //----------------------------------------------------- Attributs protégés
+    string villeA;
+    string villeB;
+    int id;
+    int *last_id;
 };
 
 //-------------------------------- Autres définitions dépendantes de <Trajet>
 
 #endif // Trajet_H
-
