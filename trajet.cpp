@@ -1,9 +1,10 @@
 /*************************************************************************
                            Trajet  -  description
                              -------------------
-    début                : $DATE$
-    copyright            : (C) $YEAR$ par $AUTHOR$
-    e-mail               : $EMAIL$
+    début                : 2026116
+    e-mail               : xavier.lacroix@insa-lyon.fr 
+                           clementine.ghosn@insa-lyon.fr
+                           ines.pinton@insa-lyon.fr
 *************************************************************************/
 
 //---------- Réalisation de la classe <Trajet> (fichier Trajet.cpp) ------------
@@ -29,32 +30,17 @@ using namespace std;
 //} //----- Fin de Méthode
 
 
-//------------------------------------------------- Surcharge d'opérateurs
-Trajet & Trajet::operator = ( const Trajet & unTrajet )
-// Algorithme :
-//
-{
-} //----- Fin de operator =
-
-
 //-------------------------------------------- Constructeurs - destructeur
-Trajet::Trajet ( const Trajet & unTrajet )
-// Algorithme :
-//
-{
-#ifdef MAP
-    cout << "Appel au constructeur de copie de <Trajet>" << endl;
-#endif
-} //----- Fin de Trajet (constructeur de copie)
-
-
-Trajet::Trajet ( )
+Trajet::Trajet ( string _villeA, string _villeB, string _ligne_t )
 // Algorithme :
 //
 {
 #ifdef MAP
     cout << "Appel au constructeur de <Trajet>" << endl;
 #endif
+    villeA = _villeA;
+    villeB = _villeB;
+    (void) _ligne_t; //cette ligne fait rien, mais euh comme ça le compilateur il est content
 } //----- Fin de Trajet
 
 

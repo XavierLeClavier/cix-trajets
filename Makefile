@@ -1,4 +1,4 @@
-# Compilateur C++ utilise pour toutes les commandes.
+# le compilateur C++ utilisé pour toutes les commandes.
 CXX = c++
 
 # Options de compilation communes.

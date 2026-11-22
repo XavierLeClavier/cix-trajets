@@ -10,7 +10,8 @@ using namespace std;
                              -------------------
     début                : 2026116
     e-mail               : xavier.lacroix@insa-lyon.fr 
-                           carlos.ghosn@insa-lyon.fr
+                           clementine.ghosn@insa-lyon.fr
+                           ines.pinton@insa-lyon.fr
 *************************************************************************/
 
 //-------- Interface de la classe <Trajet> (fichier Trajet.h) ------------
@@ -69,5 +70,5 @@ protected:
 
 //-------------------------------- Autres définitions dépendantes de <Trajet>
 
-#endif // Trajet_H
+#endif // TrajetSimple_H
 
