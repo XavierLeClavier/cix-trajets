@@ -24,10 +24,14 @@ using namespace std;
 
 //----------------------------------------------------- Méthodes publiques
 // type Trajet::Méthode ( liste des paramètres )
+void Trajet::Afficher()
 // Algorithme :
 //
-//{
-//} //----- Fin de Méthode
+{
+    cout << "ville A : "<< villeA << endl;
+    cout << "ville B : "<< villeB << endl;
+    
+} //----- Fin de Méthode
 
 
 //-------------------------------------------- Constructeurs - destructeur

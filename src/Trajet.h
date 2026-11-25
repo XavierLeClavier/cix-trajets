@@ -23,7 +23,8 @@ using namespace std;
 
 //------------------------------------------------------------------------
 // Rôle de la classe <Trajet>
-// La classe trajet crée un trajet à partir d'une ville de départ A et d'une ville d'arrivée B.
+// La classe trajet crée un trajet à partir d'une ville de départ A et d'une ville d'arrivée B. Elle donne le
+// nom de la ligne qui relie ces deux villes
 //
 //------------------------------------------------------------------------
 
@@ -33,6 +34,7 @@ class Trajet
 
 public:
     //----------------------------------------------------- Méthodes publiques
+    void Afficher();
     // type Méthode ( liste des paramètres );
     // Mode d'emploi :
     //
