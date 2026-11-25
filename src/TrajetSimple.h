@@ -45,7 +45,8 @@ public:
 
 
 //-------------------------------------------- Constructeurs - destructeur
-    TrajetSimple (string _ligne_t);
+
+    TrajetSimple (string _villeA, string _villeB, string _ligne_t);
     // Mode d'emploi :
     // 
     // Contrat :

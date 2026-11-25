@@ -25,6 +25,11 @@ tests:
 	$(CXX) $(CXXFLAGS) -o TTrajet Trajet.o TTrajet.o
 	./TTrajet
 	rm -f Trajet.o TTrajet.o TTrajet
+	$(CXX) $(CXXFLAGS) -c -DMAP tests/TTrajetSimple.cpp
+	$(CXX) $(CXXFLAGS) -c -DMAP src/TrajetSimple.cpp
+	$(CXX) $(CXXFLAGS) -o TTrajetSimple TrajetSimple.o TTrajetSimple.o
+	./TTrajetSimple
+	rm -f TrajetSimple.o TTrajetSimple.o TTrajetSimple
 
 # crée l'executable normal 
 exe:
