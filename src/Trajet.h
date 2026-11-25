@@ -45,7 +45,11 @@ public:
     //
     // Contrat :
     //
-
+    Trajet ( const Trajet & unTrajet );
+    // Mode d'emploi :
+    //
+    // Contrat :
+    // constructeur de copie
     virtual ~Trajet();
     // Mode d'emploi :
     //
