@@ -1,21 +1,30 @@
 # le compilateur C++ utilisé pour toutes les commandes.
-CXX = c++
+CXX = g++
 
 # Options de compilation communes.
 CXXFLAGS = -std=c++17 -Isrc
 
 # Tous les fichiers .cpp sont inclus.
 SOURCES = $(wildcard src/*.cpp) main.cpp
+TESTS = $(wildcard tests/*.cpp)
 
-.PHONY: test warnings exe
+.PHONY: simple tests warnings exe
 
 # teste simplement que les fichiers C++ se compilent normalement.
-test:
+simple:
 	$(CXX) $(CXXFLAGS) -fsyntax-only $(SOURCES)
 
 # teste la compilation avec des avertissements supplementaires traites comme des erreurs.
 warnings:
 	$(CXX) $(CXXFLAGS) -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -fsyntax-only $(SOURCES)
+
+# execute tous les tests du dossier "tests"
+tests:
+	$(CXX) $(CXXFLAGS) -c tests/TTrajet.cpp
+	$(CXX) $(CXXFLAGS) -c src/Trajet.cpp
+	$(CXX) $(CXXFLAGS) -o TTrajet Trajet.o TTrajet.o
+	./TTrajet
+	rm -f Trajet.o TTrajet.o TTrajet
 
 # crée l'executable normal 
 exe:
