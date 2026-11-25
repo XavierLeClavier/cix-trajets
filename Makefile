@@ -20,11 +20,12 @@ warnings:
 
 # execute tous les tests du dossier "tests"
 tests:
-	$(CXX) $(CXXFLAGS) -c -DMAP tests/T$(TESTING).cpp
-	$(CXX) $(CXXFLAGS) -c -DMAP src/$(TESTING).cpp
-	$(CXX) $(CXXFLAGS) -o T$(TESTING) $(TESTING).o T$(TESTING).o
-	./T$(TESTING)
-	rm -f $(TESTING).o T$(TESTING).o T$(TESTING)
+	$(CXX) $(CXXFLAGS) -c -DMAP tests/TTrajetSimple.cpp
+	$(CXX) $(CXXFLAGS) -c -DMAP src/TrajetSimple.cpp
+	$(CXX) $(CXXFLAGS) -c -DMAP src/Trajet.cpp
+	$(CXX) $(CXXFLAGS) -o TTrajetSimple TrajetSimple.o TTrajetSimple.o Trajet.o
+	./TTrajetSimple
+	rm -f TrajetSimple.o TTrajetSimple.o Trajet.o TTrajetSimple 
 
 # crée l'executable normal 
 exe:

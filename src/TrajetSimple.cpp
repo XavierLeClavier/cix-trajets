@@ -14,6 +14,7 @@
 using namespace std;
 //------------------------------------------------------ Include personnel
 #include "TrajetSimple.h"
+#include "Trajet.h"
 
 
 //------------------------------------------------------------- Constantes
@@ -27,6 +28,17 @@ using namespace std;
 //
 // Contrat :
 //
+
+void TrajetSimple::Afficher()
+// Algorithme :
+//
+{
+  cout << "Ville de départ : "<< villeA << endl;
+  cout << "Ville d'arrivée : "<< villeB << endl;
+  cout << "Ligne de transport : "<< ligne_t << endl;
+    
+} //----- Fin de Méthode
+
 
 //------------------------------------------------- Surcharge d'opérateurs
 
@@ -54,6 +66,7 @@ TrajetSimple::TrajetSimple ( const TrajetSimple & unTrajet )
  
     villeA = unTrajet.villeA;
     villeB = unTrajet.villeB;
+    ligne_t = unTrajet.ligne_t;
     
 } //----- Fin de Trajet (constructeur de copie)
 

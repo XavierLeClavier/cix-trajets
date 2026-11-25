@@ -42,6 +42,7 @@ static void testConstructeurDefaut ( )
 // Avec une mise en évidence du résultat attendu (sous forme de commentaire)
 // Isolation de chaque test pour minimiser les effets de bords
     TrajetSimple trajetSimple1 = TrajetSimple("Toulouse", "Perpignan", "Bus69");
+    trajetSimple1.Afficher();
 }
 
 int main ( )
