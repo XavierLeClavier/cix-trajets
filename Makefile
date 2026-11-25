@@ -20,8 +20,8 @@ warnings:
 
 # execute tous les tests du dossier "tests"
 tests:
-	$(CXX) $(CXXFLAGS) -c tests/TTrajet.cpp
-	$(CXX) $(CXXFLAGS) -c src/Trajet.cpp
+	$(CXX) $(CXXFLAGS) -c -DMAP tests/TTrajet.cpp
+	$(CXX) $(CXXFLAGS) -c -DMAP src/Trajet.cpp
 	$(CXX) $(CXXFLAGS) -o TTrajet Trajet.o TTrajet.o
 	./TTrajet
 	rm -f Trajet.o TTrajet.o TTrajet
