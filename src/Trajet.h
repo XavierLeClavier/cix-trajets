@@ -42,16 +42,6 @@ public:
     //
 
     //-------------------------------------------- Constructeurs - destructeur
-    Trajet(string _villeA, string _villeB, string _ligne_t);
-    // Mode d'emploi :
-    //
-    // Contrat :
-    //
-    Trajet ( const Trajet & unTrajet );
-    // Mode d'emploi :
-    //
-    // Contrat :
-    // constructeur de copie
     virtual ~Trajet();
     // Mode d'emploi :
     //

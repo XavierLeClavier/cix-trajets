@@ -35,30 +35,6 @@ void Trajet::Afficher()
 
 
 //-------------------------------------------- Constructeurs - destructeur
-Trajet::Trajet( string _villeA, string _villeB, string _ligne_t )
-// Algorithme :
-//
-{
-#ifdef MAP
-    cout << "Appel au constructeur de <Trajet>" << endl;
-#endif
-    villeA = _villeA;
-    villeB = _villeB;
-    (void) _ligne_t; //cette ligne fait rien, mais euh comme ça le compilateur il est content
-} //----- Fin de Trajet
-
-Trajet::Trajet ( const Trajet & unTrajet )
-// Algorithme :
-//
-{
-#ifdef MAP
-    cout << "Appel au constructeur de copie de <Trajet>" << endl;
-#endif
- 
-    villeA = unTrajet.villeA;
-    villeB = unTrajet.villeB;
-    
-} //----- Fin de Trajet (constructeur de copie)
 
 Trajet::~Trajet ( )
 // Algorithme :
