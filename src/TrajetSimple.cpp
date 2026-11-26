@@ -29,15 +29,13 @@ using namespace std;
 // Contrat :
 //
 
-void TrajetSimple::Afficher()
-// Algorithme :
-//
+void TrajetSimple::Afficher() const
 {
-  cout << "Ville de départ : "<< villeA << endl;
-  cout << "Ville d'arrivée : "<< villeB << endl;
-  cout << "Ligne de transport : "<< ligne_t << endl;
-    
-} //----- Fin de Méthode
+    cout << "TRAJET SIMPLE" << endl;
+    cout << "    Depart  : " << villeA << endl;
+    cout << "    Arrivee : " << villeB << endl;
+    cout << "    Ligne de transport : " << ligne_t << endl;
+}
 
 
 //------------------------------------------------- Surcharge d'opérateurs

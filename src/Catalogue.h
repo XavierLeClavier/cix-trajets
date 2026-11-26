@@ -1,17 +1,22 @@
-#ifndef Catalogue_H
-#define Catalogue_H
+#include <string>
+
+using namespace std;
 
 /*************************************************************************
                            Catalogue  -  description
                              -------------------
-    début                :
-    e-mail               :
+    début                : 2026116
+    e-mail               : xavier.lacroix@insa-lyon.fr
+                           clementine.ghosn@insa-lyon.fr
+                           ines.pinton@insa-lyon.fr
 *************************************************************************/
 
 //-------- Interface de la classe <Catalogue> (fichier Catalogue.h) ------------
-
+#if !defined(Catalogue_H)
+#define Catalogue_H
 //--------------------------------------------------- Interfaces utilisées
 
+#include "Trajet.h"
 //------------------------------------------------------------- Constantes
 
 //------------------------------------------------------------------ Types
@@ -20,5 +25,49 @@
 // Rôle de la classe <Catalogue>
 //
 //------------------------------------------------------------------------
+class Catalogue 
+{
+//----------------------------------------------------------------- PUBLIC
 
+public:
+    //----------------------------------------------------- Méthodes publiques
+    void Afficher();
+    // type Méthode ( liste des paramètres );
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+    void Ajouter_trajet();
+    void Supprimer_trajet();
+    void Rechercher_trajet();
+
+    //-------------------------------------------- Constructeurs - destructeur
+
+    Catalogue();
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+
+    Catalogue(const Catalogue &unCatalogue);
+
+    virtual ~Catalogue();
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+
+    //------------------------------------------------------------------ PRIVE
+
+protected:
+    
+    //----------------------------------------------------- Méthodes protégées
+
+    //----------------------------------------------------- Attributs protégés
+    Trajet** trajets;
+    int nbTrajets;
+    int capacite;
+
+//-------------------------------- Autres définitions dépendantes de <Trajet>
+};
 #endif // Catalogue_H

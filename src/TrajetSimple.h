@@ -41,7 +41,7 @@ public:
     // Contrat :
     //
 
-    void Afficher();
+    void Afficher() const override;
 
     //-------------------------------------------- Constructeurs - destructeur
 
