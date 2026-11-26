@@ -10,9 +10,12 @@
 //---------- Réalisation de la classe <TrajetCompose> (fichier TrajetCompose.cpp) ------------
 
 //---------------------------------------------------------------- INCLUDE
-
+#include <iostream>
+using namespace std;
 //------------------------------------------------------ Include personnel
 #include "TrajetCompose.h"
+
+
 
 //------------------------------------------------------------- Constantes
 
@@ -24,6 +27,17 @@
 //
 // Contrat :
 //
+
+void TrajetCompose::Afficher() const
+{
+    cout << "TRAJET COMPOSE" << endl;
+
+    for (int i = 0; i < nbEtapes; i++)
+    {
+        cout << "    Etape " << i + 1 << " : ";
+        trajets[i]->Afficher();
+    }
+}
 
 //------------------------------------------------- Surcharge d'opérateurs
 

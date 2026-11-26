@@ -34,7 +34,7 @@ class Trajet
 
 public:
     //----------------------------------------------------- Méthodes publiques
-    void Afficher();
+    virtual void Afficher() const = 0;
     // type Méthode ( liste des paramètres );
     // Mode d'emploi :
     //

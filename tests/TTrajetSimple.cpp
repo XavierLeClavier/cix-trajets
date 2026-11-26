@@ -45,8 +45,3 @@ static void testConstructeurDefaut ( )
     trajetSimple1.Afficher();
 }
 
-int main ( )
-{
-testConstructeurDefaut ( );
-return 0;
-}

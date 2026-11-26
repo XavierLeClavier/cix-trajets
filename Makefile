@@ -22,10 +22,18 @@ warnings:
 tests:
 	$(CXX) $(CXXFLAGS) -c -DMAP tests/TTrajetSimple.cpp
 	$(CXX) $(CXXFLAGS) -c -DMAP src/TrajetSimple.cpp
+
 	$(CXX) $(CXXFLAGS) -c -DMAP src/Trajet.cpp
-	$(CXX) $(CXXFLAGS) -o TTrajetSimple TrajetSimple.o TTrajetSimple.o Trajet.o
-	./TTrajetSimple
-	rm -f TrajetSimple.o TTrajetSimple.o Trajet.o TTrajetSimple 
+
+	$(CXX) $(CXXFLAGS) -c -DMAP tests/TCatalogue.cpp
+	$(CXX) $(CXXFLAGS) -c -DMAP src/Catalogue.cpp
+
+
+	$(CXX) $(CXXFLAGS) -c -DMAP main.cpp
+	$(CXX) $(CXXFLAGS) -o main TrajetSimple.o TTrajetSimple.o Trajet.o Catalogue.o main.o
+	./main
+	rm -f TrajetSimple.o TTrajetSimple.o Trajet.o Catalogue.o main.o main
+	
 
 # crée l'executable normal 
 exe:
