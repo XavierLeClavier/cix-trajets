@@ -36,22 +36,12 @@ RÉUNIR
 INTERSECTION
 
 */
-static void testConstructeurDefaut1 ( )
+static void testConstructeurDefaut ( )
 {
 // Réalisation du premier test fonctionnel – Jeu d’essai
 // Avec une mise en évidence du résultat attendu (sous forme de commentaire)
 // Isolation de chaque test pour minimiser les effets de bords
-
-}
-// Autres tests du constructeur par défaut
-static void testConstructeurDefaut ( )
-{
-testConstructeurDefaut1 ( );
-// testConstructeurDefaut2 ( );
+    TrajetSimple trajetSimple1 = TrajetSimple("Toulouse", "Perpignan", "Bus69");
+    trajetSimple1.Afficher();
 }
 
-int main ( )
-{
-testConstructeurDefaut ( );
-return 0;
-}

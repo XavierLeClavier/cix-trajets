@@ -1,9 +1,5 @@
-#include <iostream>
-#include "Trajet.h"
+#include <string>
 using namespace std;
-
-#ifndef TrajetCompose_H
-#define TrajetCompose_H
 
 /*************************************************************************
                            TrajetCompose  -  description
@@ -15,46 +11,61 @@ using namespace std;
 *************************************************************************/
 
 //-------- Interface de la classe <TrajetCompose> (fichier TrajetCompose.h) ------------
-
+#if !defined(TrajetCompose_H)
+#define TrajetCompose_H
 //--------------------------------------------------- Interfaces utilisées
-
+#include "Trajet.h"
+#include "TrajetSimple.h"
 //------------------------------------------------------------- Constantes
+
+//------------------------------------------------------------------ Types
+
+//------------------------------------------------------------------------
+// Rôle de la classe <TrajetCompose>
+//
+//------------------------------------------------------------------------
 class TrajetCompose : public Trajet
 {
-  //----------------------------------------------------------------- PUBLIC
+//----------------------------------------------------------------- PUBLIC
 
 public:
-  //----------------------------------------------------- Méthodes publiques
-  // type Méthode ( liste des paramètres );
-  // Mode d'emploi :
-  //
-  // Contrat :
-  //
+    //----------------------------------------------------- Méthodes publiques
+    void Afficher() const override;
+    // type Méthode ( liste des paramètres );
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+    void Ajouter_trajet(TrajetSimple* trajet);
+    void Supprimer_trajet();
+    void Rechercher_trajet();
 
-  //-------------------------------------------- Constructeurs - destructeur
-  TrajetCompose(string _villeA, string _villeB, int _nb_lignes, string * _ligne_t); // principal
-  TrajetCompose(const TrajetCompose & _trajet_compose); // copie
-  // Mode d'emploi :
-  //
-  // Contrat :
-  //
+    //-------------------------------------------- Constructeurs - destructeur
 
-  virtual ~TrajetCompose();
-  // Mode d'emploi :
-  //
-  // Contrat :
-  //
+    TrajetCompose();
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
 
-  //------------------------------------------------------------------ Méthodes
+    TrajetCompose(const TrajetCompose &unCatalogue);
 
-  //------------------------------------------------------------------ PRIVE
+    virtual ~TrajetCompose();
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+
+    //------------------------------------------------------------------ PRIVE
 
 protected:
-  //----------------------------------------------------- Méthodes protégées
+    //----------------------------------------------------- Méthodes protégées
 
-  //----------------------------------------------------- Attributs protégés
-  int nb_lignes;
-  string * ligne_t;
+    //----------------------------------------------------- Attributs protégés
+    TrajetSimple** trajets;
+    int nbEtapes;
+    int capacite;
+
+//-------------------------------- Autres définitions dépendantes de <Trajet>
 };
-
 #endif // TrajetCompose_H
