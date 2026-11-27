@@ -68,6 +68,16 @@ TrajetSimple::TrajetSimple ( const TrajetSimple & unTrajet )
     
 } //----- Fin de Trajet (constructeur de copie)
 
+const string & TrajetSimple::GetVilleA() const noexcept
+{
+    return villeA;
+}
+
+const string & TrajetSimple::GetVilleB() const noexcept
+{
+    return villeB;
+}
+
 TrajetSimple::~TrajetSimple ( )
 // Algorithme :
 //
