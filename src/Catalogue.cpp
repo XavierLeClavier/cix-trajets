@@ -74,6 +74,7 @@ void Catalogue::Ajouter_trajet() {
     cout<<"Ligne de transport : "; cin>>ligne_t;
 
     TrajetSimple* TS = new TrajetSimple(ville_A, ville_B, ligne_t);
+    // TODO : agrandir le tableau si le catalogue a atteint sa capacité
     trajets[nbTrajets] = TS;
     nbTrajets++;
   }
@@ -92,7 +93,7 @@ void Catalogue::Ajouter_trajet() {
         cout<<"Ligne de transport : "; cin>>ligne_t;
         TrajetSimple* TS = new TrajetSimple(ville_A, ville_B, ligne_t);
         
-        // ajouter TS dans TC !!
+        // TODO : ajouter les étapes au trajet composé, puis l'insérer au catalogue.
         
       }
     // trajets[nbTrajets] = TC;
@@ -111,7 +112,7 @@ void Catalogue::Ajouter_trajet() {
 }
 
 void Catalogue::Supprimer_trajet(){
-  
+  // TODO : sélectionner le trajet, le retirer du tableau et libérer sa mémoire.
 }
 
 void Catalogue::Rechercher_trajet(){
@@ -119,6 +120,7 @@ void Catalogue::Rechercher_trajet(){
   cout<<"Ville de départ : "; cin>>ville_A;
   cout<<"Ville d'arrivée : "; cin>>ville_B;
   //liste_trajets.Rechercher_trajet(ville_A, ville_B);
+  // TODO : rechercher et afficher les trajets reliant ces deux villes.
 
 }
 //------------------------------------------------- Surcharge d'opérateurs
@@ -142,7 +144,7 @@ Catalogue::Catalogue ( const Catalogue & unCatalogue )
 #ifdef MAP
     cout << "Appel au constructeur de copie de <Catalogue>" << endl;
 #endif
-    
+    // TODO : initialiser les attributs et copier les trajets sans partager leur mémoire
 } //----- Fin de Catalogue (constructeur de copie)
 
 Catalogue::~Catalogue ( )
@@ -152,6 +154,7 @@ Catalogue::~Catalogue ( )
 #ifdef MAP
     cout << "Appel au destructeur de <Catalogue>" << endl;
 #endif
+    // TODO : libérer chaque trajet possédé, puis le tableau trajets
 } //----- Fin de ~Catalogue
 //------------------------------------------------------------------ PRIVE
 

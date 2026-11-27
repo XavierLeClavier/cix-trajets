@@ -5,7 +5,7 @@ using namespace std;
                            TrajetCompose  -  description
                              -------------------
     début                : 20261123
-    e-mail               : xavier.lacroix@insa-lyon.fr 
+    e-mail               : xavier.lacroix@insa-lyon.fr
                            clementine.ghosn@insa-lyon.fr
                            ines.pinton@insa-lyon.fr
 *************************************************************************/
@@ -26,9 +26,16 @@ using namespace std;
 //------------------------------------------------------------------------
 class TrajetCompose : public Trajet
 {
-//----------------------------------------------------------------- PUBLIC
-
 public:
+    enum class ModeSuppression
+    {
+        Precedents,
+        Suivants,
+        Aucun
+    };
+
+    //----------------------------------------------------------------- PUBLIC
+
     //----------------------------------------------------- Méthodes publiques
     void Afficher() const override;
     // type Méthode ( liste des paramètres );
@@ -36,9 +43,12 @@ public:
     //
     // Contrat :
     //
-    void Ajouter_trajet(TrajetSimple* trajet);
-    void Supprimer_trajet();
-    void Rechercher_trajet();
+    // Appends a copy; a disconnected step is kept and displayed.
+    void Ajouter_trajet(const TrajetSimple & trajet);
+    // Positions are one-based. Returns false if the position is invalid.
+    bool Supprimer_trajet(int position, ModeSuppression mode);
+    // Returns a borrowed pointer, or nullptr if the position does not exist.
+    const Trajet * Rechercher_trajet(int position) const;
 
     //-------------------------------------------- Constructeurs - destructeur
 
@@ -48,7 +58,8 @@ public:
     // Contrat :
     //
 
-    TrajetCompose(const TrajetCompose &unCatalogue);
+    TrajetCompose(const TrajetCompose &unTrajetCompose) = delete;
+    TrajetCompose & operator=(const TrajetCompose &unTrajetCompose) = delete;
 
     virtual ~TrajetCompose();
     // Mode d'emploi :

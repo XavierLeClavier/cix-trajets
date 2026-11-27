@@ -52,6 +52,8 @@ public:
     //
 
     TrajetSimple(const TrajetSimple &unTrajet);
+    const string & GetVilleA() const noexcept;
+    const string & GetVilleB() const noexcept;
 
     virtual ~TrajetSimple();
     // Mode d'emploi :

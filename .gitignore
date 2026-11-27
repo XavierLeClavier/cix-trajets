@@ -1,4 +1,8 @@
 #ignore les éxecutables
 *.o
-compiled/
-build/
+TCatalogue
+TTRajet
+TTrajetCompose
+TTrajetCompose
+TListeChainee
+TMaillon
