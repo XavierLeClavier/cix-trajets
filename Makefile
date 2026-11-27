@@ -1,40 +1,54 @@
-# le compilateur C++ utilisé pour toutes les commandes.
-CXX = g++
+# make simple   : vérifier rapidement que les fichiers sources compilent.
+# make warnings : vérifier la compilation avec des avertissements stricts.
+# make exe      : compiler et lier l'application.
+# make tests    : compiler, lier et exécuter les tests disponibles.
+# make clean    : supprimer les fichiers objets et les exécutables générés.
 
-# Options de compilation communes.
+# compilateur et options communs.
+CXX = g++
 CXXFLAGS = -std=c++17 -Isrc
 
-# Tous les fichiers .cpp sont inclus.
-SOURCES = $(wildcard src/*.cpp) main.cpp
-TESTS = $(wildcard tests/*.cpp)
+# chaque fichier source produit son propre fichier objet
+SOURCES = $(wildcard src/*.cpp)
+OBJECTS = $(SOURCES:.cpp=.o)
 
-.PHONY: simple tests warnings exe
+# seuls ces fichiers de test ont actuellement une fonction main
+TEST_PROGRAMS = tests/TCatalogue tests/TTrajetCompose
 
-# teste simplement que les fichiers C++ se compilent normalement.
+.PHONY: simple tests warnings exe clean
+
+# vérifie que tous les fichiers sources compilent
 simple:
-	$(CXX) $(CXXFLAGS) -fsyntax-only $(SOURCES)
+	$(CXX) $(CXXFLAGS) -fsyntax-only $(SOURCES) main.cpp
 
-# teste la compilation avec des avertissements supplementaires traites comme des erreurs.
+# vérifie la compilation avec des avertissements stricts
 warnings:
-	$(CXX) $(CXXFLAGS) -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -fsyntax-only $(SOURCES)
+	$(CXX) $(CXXFLAGS) -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -fsyntax-only $(SOURCES) main.cpp
 
-# execute tous les tests du dossier "tests"
-tests:
-	$(CXX) $(CXXFLAGS) -c -DMAP tests/TTrajetSimple.cpp
-	$(CXX) $(CXXFLAGS) -c -DMAP src/TrajetSimple.cpp
+# compile puis exécute chaque programme de test
+tests: $(TEST_PROGRAMS)
+	./tests/TCatalogue
+	./tests/TTrajetCompose
 
-	$(CXX) $(CXXFLAGS) -c -DMAP src/Trajet.cpp
+# compile séparément les sources avant de les lier
+# exemple : make exe
+exe: cix-trajet
 
-	$(CXX) $(CXXFLAGS) -c -DMAP tests/TCatalogue.cpp
-	$(CXX) $(CXXFLAGS) -c -DMAP src/Catalogue.cpp
+# $@ c'est le fichier .o à produire
+cix-trajet: $(OBJECTS) main.o
+	$(CXX) -o $@ $^
 
+tests/TCatalogue: tests/TCatalogue.o $(OBJECTS)
+	$(CXX) -o $@ $^
 
-	$(CXX) $(CXXFLAGS) -c -DMAP main.cpp
-	$(CXX) $(CXXFLAGS) -o main TrajetSimple.o TTrajetSimple.o Trajet.o Catalogue.o main.o
-	./main
-	rm -f TrajetSimple.o TTrajetSimple.o Trajet.o Catalogue.o main.o main
-	
+tests/TTrajetCompose: tests/TTrajetCompose.o $(OBJECTS)
+	$(CXX) -o $@ $^
 
-# crée l'executable normal 
-exe:
-	$(CXX) $(CXXFLAGS) $(SOURCES) -o cix-trajet
+%.o: %.cpp
+# -c ça compile le fichier source sans créer d'exécutable
+# $< c'est le fichier .cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# exemple : make clean
+clean:
+	rm -f $(OBJECTS) main.o tests/*.o cix-trajet $(TEST_PROGRAMS)
