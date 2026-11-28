@@ -39,12 +39,26 @@ int main()
         
         
         default:
-        printf("Choix incorrect\n");
+        cout<<"Choix incorrect\n";
         continue ; // revenir au menu
         }
     }
     fin:
-    printf("Au revoir et bon voyage !\n");
+    cout <<"\n";
+    cout <<"Au revoir et bon voyage !\n";
+    cout <<"\n";
+    cout << "      ====        ________                ___________ \n";
+    cout << "  _D _|  |_______/        \\__I_I_____===__|_________| \n";
+    cout << "   |(_)---  |   H\\________/ |   |        =|___ ___|   \n";
+    cout << "   /     |  |   H  |  |     |   |         ||_| |_||   \n";
+    cout << "  |      |  |   H  |__--------------------| [___] |   \n";
+    cout << "  | ________|___H__/__|_____/[][]~\\_______|       |   \n";
+    cout << "  |/ |   |-----------I_____I [][] []  D   |=======|__ \n";
+    cout << "__/ =| o |=-~~\\  /~~\\  /~~\\  /~~\\ ____Y___________|__ \n";
+    cout << " |/-=|___|=    ||    ||    ||    |_____/~\\___/        \n";
+    cout << "  \\_/      \\O=====O=====O=====O_/      \\_/            \n";
+    cout <<"\n";
+
 
     return 0;
 }

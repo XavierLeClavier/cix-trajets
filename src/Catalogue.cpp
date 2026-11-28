@@ -83,7 +83,7 @@ void Catalogue::Ajouter_trajet() {
     int nb_trajets;
     cout<<"Nombre de trajets dans le trajet composé : "; cin>>nb_trajets;
 
-    //TrajetCompose TC;
+    //TrajetCompose TC = new TrajetCompose(???);
     if (nb_trajets > 1) {
       // TrajetSimple* TC = new TrajetCompose();
       for (int i = 0; i < nb_trajets; i++){
