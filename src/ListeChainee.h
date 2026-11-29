@@ -38,6 +38,8 @@ public:
     int Ajouter(const Trajet & trajet);
     bool Supprimer(int maillonId);
     int Taille() const noexcept;
+    Maillon* GetHead() const noexcept;
+    Maillon* GetLast() const noexcept;
     //-------------------------------------------- Constructeurs - destructeur
     ListeChainee();
     // Mode d'emploi :
@@ -63,7 +65,7 @@ protected:
     //----------------------------------------------------- Attributs protégés
   Maillon *head;
   Maillon *last;
-  int size;
+  int size; //à quoi sert cet attribut ? on ne l'utilise jamais vu qu'on utilise nbTrajet dans catalogue
 
 };
 

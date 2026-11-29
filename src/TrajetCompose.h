@@ -49,6 +49,8 @@ public:
     bool Supprimer_trajet(int position, ModeSuppression mode);
     // Returns a borrowed pointer, or nullptr if the position does not exist.
     const Trajet * Rechercher_trajet(int position) const;
+    const string & GetVilleDep() const noexcept;
+    const string & GetVilleArr() const noexcept;
 
     //-------------------------------------------- Constructeurs - destructeur
 
@@ -73,7 +75,7 @@ protected:
     //----------------------------------------------------- Méthodes protégées
 
     //----------------------------------------------------- Attributs protégés
-    TrajetSimple** trajets;
+    TrajetSimple** morceaux;
     int nbEtapes;
     int capacite;
 

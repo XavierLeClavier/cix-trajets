@@ -42,7 +42,9 @@ public:
     //
 
     void Afficher() const override;
-
+    const string & GetVilleA() const noexcept;
+    const string & GetVilleB() const noexcept;
+    
     //-------------------------------------------- Constructeurs - destructeur
 
     TrajetSimple(string _villeA, string _villeB, string _ligne_t);
@@ -52,9 +54,7 @@ public:
     //
 
     TrajetSimple(const TrajetSimple &unTrajet);
-    const string & GetVilleA() const noexcept;
-    const string & GetVilleB() const noexcept;
-
+    
     virtual ~TrajetSimple();
     // Mode d'emploi :
     //

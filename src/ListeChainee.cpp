@@ -85,6 +85,15 @@ int ListeChainee::Taille() const noexcept
     return size;
 }
 
+Maillon* ListeChainee::GetHead() const noexcept
+{
+    return head;
+}
+
+Maillon* ListeChainee::GetLast() const noexcept
+{
+    return last;
+}
 //-------------------------------------------- Constructeurs - destructeur
 ListeChainee::ListeChainee()
     : head(nullptr), last(nullptr), size(0)

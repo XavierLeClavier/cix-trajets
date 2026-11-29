@@ -35,8 +35,9 @@ void TrajetCompose::Afficher() const
 
     for (int i = 0; i < nbEtapes; i++)
     {
-        cout << "    Etape " << i + 1 << " : ";
-        trajets[i]->Afficher();
+        
+        cout << "----- Etape " << i + 1 << " :  -----";
+        morceaux[i]->Afficher();
     }
 }
 
@@ -46,19 +47,19 @@ void TrajetCompose::Afficher() const
 void TrajetCompose::Ajouter_trajet(const TrajetSimple & trajet)
 {
     const bool coherent =
-        nbEtapes == 0 || trajets[nbEtapes - 1]->GetVilleB() == trajet.GetVilleA();
+        nbEtapes == 0 || morceaux[nbEtapes - 1]->GetVilleB() == trajet.GetVilleA();
 
     if (nbEtapes == capacite)
     {
         const int nouvelleCapacite = capacite == 0 ? 4 : capacite * 2;
-        TrajetSimple **nouveauxTrajets =
+        TrajetSimple **nouveauxMorceaux =
             new TrajetSimple *[static_cast<unsigned int>(nouvelleCapacite)];
         for (int i = 0; i < nbEtapes; ++i)
         {
-            nouveauxTrajets[i] = trajets[i];
+            nouveauxMorceaux[i] = morceaux[i];
         }
-        delete[] trajets;
-        trajets = nouveauxTrajets;
+        delete[] morceaux;
+        morceaux = nouveauxMorceaux;
         capacite = nouvelleCapacite;
     }
 
@@ -67,7 +68,7 @@ void TrajetCompose::Ajouter_trajet(const TrajetSimple & trajet)
         villeA = trajet.GetVilleA();
     }
 
-    trajets[nbEtapes++] = new TrajetSimple(trajet);
+    morceaux[nbEtapes++] = new TrajetSimple(trajet);
     villeB = trajet.GetVilleB();
 
     if (!coherent)
@@ -101,19 +102,19 @@ bool TrajetCompose::Supprimer_trajet(int position, ModeSuppression mode)
     const int anciensEtapes = nbEtapes;
     for (int i = debut; i < fin; ++i)
     {
-        delete trajets[i];
+        delete morceaux[i];
     }
 
     const int nombreSupprime = fin - debut;
     for (int i = fin; i < anciensEtapes; ++i)
     {
-        trajets[debut + i - fin] = trajets[i];
+        morceaux[debut + i - fin] = morceaux[i];
     }
 
     nbEtapes -= nombreSupprime;
     for (int i = nbEtapes; i < anciensEtapes; ++i)
     {
-        trajets[i] = nullptr;
+        morceaux[i] = nullptr;
     }
 
     if (nbEtapes == 0)
@@ -123,8 +124,8 @@ bool TrajetCompose::Supprimer_trajet(int position, ModeSuppression mode)
     }
     else
     {
-        villeA = trajets[0]->GetVilleA();
-        villeB = trajets[nbEtapes - 1]->GetVilleB();
+        villeA = morceaux[0]->GetVilleA();
+        villeB = morceaux[nbEtapes - 1]->GetVilleB();
     }
 
     if (mode == ModeSuppression::Aucun)
@@ -142,7 +143,20 @@ const Trajet * TrajetCompose::Rechercher_trajet(int position) const
     {
         return nullptr;
     }
-    return trajets[position - 1];
+    return morceaux[position - 1];
+}
+
+const string & TrajetCompose::GetVilleDep() const noexcept
+{
+    TrajetSimple* first = morceaux[0];
+    return first->GetVilleA();
+
+}
+
+const string & TrajetCompose::GetVilleArr() const noexcept
+{
+    TrajetSimple* last = morceaux[nbEtapes - 1];
+    return last->GetVilleB();
 }
 
 //------------------------------------------------- Surcharge d'opérateurs
@@ -151,7 +165,7 @@ const Trajet * TrajetCompose::Rechercher_trajet(int position) const
 
 // initialise un trajet composé vide, sans tableau d'étapes alloué.
 TrajetCompose::TrajetCompose()
-    : trajets(nullptr), nbEtapes(0), capacite(0)
+    : morceaux(nullptr), nbEtapes(0), capacite(0)
 {
 }
 
@@ -160,9 +174,9 @@ TrajetCompose::~TrajetCompose()
 {
     for (int i = 0; i < nbEtapes; ++i)
     {
-        delete trajets[i];
+        delete morceaux[i];
     }
-    delete[] trajets;
+    delete[] morceaux;
 }
 
 //------------------------------------------------------------------ PRIVE
