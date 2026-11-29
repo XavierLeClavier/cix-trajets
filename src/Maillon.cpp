@@ -17,6 +17,7 @@ using namespace std;
 
 //------------------------------------------------------ Include personnel
 #include "Maillon.h"
+#include "Trajet.h"  
 
 namespace
 {
@@ -33,7 +34,23 @@ int prochainId = 1;
 //
 //{
 //} //----- Fin de Méthode
+const Trajet* Maillon::GetTrajet() const noexcept
+{
+    return trajet;
+}
 
+Maillon* Maillon::GetNext() const noexcept
+{
+    return next;
+}
+int Maillon::GetId() const noexcept
+{
+    return id;
+}
+void Maillon::ChangeId(int new_id)
+{
+    id = new_id;
+}
 //-------------------------------------------- Constructeurs - destructeur
 Maillon::Maillon()
 // Algorithme :
@@ -78,14 +95,15 @@ Maillon::~Maillon()
 #ifdef MAP
     cout << "Appel au destructeur de <Maillon>" << endl;
 #endif
+    delete trajet;
     delete next;
 } //----- Fin de ~Maillon
 
-int Maillon::GetId() const noexcept
-{
-    return id;
-}
+
+
+
 
 //------------------------------------------------------------------ PRIVE
 
 //----------------------------------------------------- Méthodes protégées
+

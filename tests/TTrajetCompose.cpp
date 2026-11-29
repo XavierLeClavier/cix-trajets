@@ -1,41 +1,6 @@
 #include "TrajetCompose.h"
-/*
+#include "TrajetSimple.h"
 
-PLAN DE TESTS FONCTIONNELS
-
-CONSTRUCTEUR AVEC INT
-- Vérifier que la construction d’un ensemble utilisant le constructeur par défaut sans paramètre
-fournit un ensemble ayant une cardinalité max de 5 et un cardinalité actuelle de 0
-- Vérifier que la construction d’un ensemble nul renvoit un ensemble de card_act et card_max 0
-- Vérifier que la construction d’un ensemble non nul renvoit un ensemble de card_act = 0 et card_max = n
-
-CONTRUCTEUR AVEC TABLEAU
-- Vérifier qu'un tableau vide donne un ensemble (card_act et card_max) vide
-- Vérifier qu'un tableau non vide est bien recopié sans doublons dans l'ensemble
-
-DEESTRUCTEUR
-- Vérifier qu'il libère bien toutes les ressources mémoires occupées par l'ensemble (valgrind)
-
-AFFICHER
-=> pas de test unitaire
-
-EST EGAL
-
-EST INCLUS
-
-AJOUTER
-
-AJUSTER
-
-RETIRER ELEM
-
-RETIRER ENSEMBLE
-
-RÉUNIR
-
-INTERSECTION
-
-*/
 static void testConstructeurDefaut1 ( )
 {
 // Réalisation du premier test fonctionnel – Jeu d’essai
@@ -52,6 +17,20 @@ testConstructeurDefaut1 ( );
 
 int main ( )
 {
-testConstructeurDefaut ( );
+
+TrajetSimple trajetSimple1 = TrajetSimple("Perpignan", "Grenoble", "Bus69"); //non 
+TrajetSimple trajetSimple2 = TrajetSimple("Grenoble", "Toulouse", "Bus69"); //non 
+TrajetSimple trajetSimple3 = TrajetSimple("Toulouse", "Lyon", "Bus69"); //non 
+TrajetSimple trajetSimple4 = TrajetSimple("Perpignan", "Lyon", "Bus69"); // oui
+
+TrajetCompose tc1 = TrajetCompose();
+tc1.Ajouter_trajet(trajetSimple1);
+tc1.Ajouter_trajet(trajetSimple2);
+tc1.Ajouter_trajet(trajetSimple3);
+
+cout << tc1.GetVilleDep() << endl;
+cout << tc1.GetVilleArr() << endl;
+
 return 0;
+
 }

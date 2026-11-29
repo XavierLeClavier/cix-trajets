@@ -37,6 +37,15 @@ void TrajetSimple::Afficher() const
     cout << "    Ligne de transport : " << ligne_t << endl;
 }
 
+const string & TrajetSimple::GetVilleA() const noexcept
+{
+    return villeA;
+}
+
+const string & TrajetSimple::GetVilleB() const noexcept
+{
+    return villeB;
+}
 
 //------------------------------------------------- Surcharge d'opérateurs
 
@@ -67,16 +76,6 @@ TrajetSimple::TrajetSimple ( const TrajetSimple & unTrajet )
     ligne_t = unTrajet.ligne_t;
     
 } //----- Fin de Trajet (constructeur de copie)
-
-const string & TrajetSimple::GetVilleA() const noexcept
-{
-    return villeA;
-}
-
-const string & TrajetSimple::GetVilleB() const noexcept
-{
-    return villeB;
-}
 
 TrajetSimple::~TrajetSimple ( )
 // Algorithme :

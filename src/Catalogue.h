@@ -17,6 +17,7 @@ using namespace std;
 //--------------------------------------------------- Interfaces utilisées
 
 #include "Trajet.h"
+#include "ListeChainee.h"
 //------------------------------------------------------------- Constantes
 
 //------------------------------------------------------------------ Types
@@ -64,9 +65,9 @@ protected:
     //----------------------------------------------------- Méthodes protégées
 
     //----------------------------------------------------- Attributs protégés
-    Trajet** trajets;
+    ListeChainee* trajets;
     int nbTrajets;
-    int capacite;
+    friend class ListeChainee;
 
 //-------------------------------- Autres définitions dépendantes de <Trajet>
 };
