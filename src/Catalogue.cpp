@@ -73,23 +73,23 @@ void Catalogue::Afficher()
 void Catalogue::Ajouter_trajet()
 {
   string type;
-  cout << "Type de trajet à insérer :\n S : Trajet simple\n C : Trajet composé\n";
-  cin >> type;
+  cout << "Type de trajet à insérer :\r\n S : Trajet simple\r\n C : Trajet composé\r\n";
+  getline(cin, type);
 
   if (type == "S")
   { // trajet simple
     string ville_A, ville_B, ligne_t;
     cout << "Ville de départ : ";
-    cin >> ville_A;
+    getline(cin, ville_A);
     cout << "Ville d'arrivée : ";
-    cin >> ville_B;
+    getline(cin, ville_B);
     cout << "Ligne de transport : ";
-    cin >> ligne_t;
+    getline(cin, ligne_t);
 
     TrajetSimple *TS = new TrajetSimple(ville_A, ville_B, ligne_t);
     trajets->Ajouter(*TS); // on déréférence le pointeur car c'est ce que le constructeur attend
     nbTrajets++;
-    cout << "Trajet ajouté \n";
+    cout << "Trajet ajouté \r\n";
   }
 
   else if (type == "C")
@@ -97,6 +97,7 @@ void Catalogue::Ajouter_trajet()
     int nb_morceaux;
     cout << "Nombre de trajets dans le trajet composé : ";
     cin >> nb_morceaux;
+    cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     // TrajetCompose TC;
     if (nb_morceaux > 1)
@@ -107,18 +108,18 @@ void Catalogue::Ajouter_trajet()
         string ville_A, ville_B, ligne_t;
         if (i == 1)
         {
-          cout << "             " << i << "er trajet \n";
+          cout << "             " << i << "er trajet \r\n";
         }
         else
         {
-          cout << "             " << i << "ème trajet \n";
+          cout << "             " << i << "ème trajet \r\n";
         }
         cout << "Ville de départ : ";
-        cin >> ville_A;
+        getline(cin, ville_A);
         cout << "Ville d'arrivée : ";
-        cin >> ville_B;
+        getline(cin, ville_B);
         cout << "Ligne de transport : ";
-        cin >> ligne_t;
+        getline(cin, ligne_t);
         TrajetSimple *TS = new TrajetSimple(ville_A, ville_B, ligne_t);
         TC->Ajouter_trajet(*TS);
       }
@@ -127,23 +128,23 @@ void Catalogue::Ajouter_trajet()
     }
     else
     {
-      cout << "Nombre de trajets pas suffisant (doit être supérieur à 1 sinon Trajet Simple).\n";
+      cout << "Nombre de trajets pas suffisant (doit être supérieur à 1 sinon Trajet Simple).\r\n";
       return;
     }
   }
   else
   { // mauvaise entrée
-    cout << "Veuillez insérer un type de trajet valide.";
+    cout << "Veuillez insérer un type de trajet valide.\r\n";
     return;
   }
-  cout<<"Votre nouveau trajet a bient été ajouté au Catalogue.";
+  cout<<"Votre nouveau trajet a bient été ajouté au Catalogue.\r\n";
 }
 
 void Catalogue::Supprimer_trajet()
 {
   if (nbTrajets == 0)
   {
-    cout << "Le catalogue est vide.\n";
+    cout << "Le catalogue est vide.\r\n";
     return;
   }
   else
@@ -152,10 +153,11 @@ void Catalogue::Supprimer_trajet()
     int indice_supp;
     cout << "Entrez l'indice du trajet à supprimer parmis la liste ci-dessus : ";
     cin >> indice_supp;
+    cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     if (indice_supp > nbTrajets)
     {
-      cout << "Indice invalide\n";
+      cout << "Indice invalide\r\n";
       return;
     }
     else
@@ -188,9 +190,9 @@ void Catalogue::Rechercher_trajet()
   int nb_trajets_corrects = 0;
   string ville_A, ville_B;
   cout << "Ville de départ : ";
-  cin >> ville_A;
+  getline(cin, ville_A);
   cout << "Ville d'arrivée : ";
-  cin >> ville_B;
+  getline(cin, ville_B);
   //  TODO : rechercher et afficher les trajets reliant ces deux villes.
   Maillon *maillon_courant = trajets->GetHead();
   const Trajet *trajet_courant = nullptr;
