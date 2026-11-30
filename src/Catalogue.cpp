@@ -108,7 +108,7 @@ void Catalogue::Ajouter_trajet() {
     cout<<"Veuillez insérer un type de trajet valide.";
     return;
   }
-
+  cout<<"Votre nouveau trajet a bient été ajouté au Catalogue.";
 }
 
 void Catalogue::Supprimer_trajet(){
