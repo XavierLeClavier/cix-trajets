@@ -128,13 +128,17 @@ void Catalogue::Ajouter_trajet()
     }
     else
     {
+      cout<<"\n";
       cout << "Nombre de trajets pas suffisant (doit être supérieur à 1 sinon Trajet Simple).\n";
+      cout<<"\n";
       return;
     }
   }
   else
   { // mauvaise entrée
+    cout<<"\n";
     cout << "Veuillez insérer un type de trajet valide.\n";
+    cout<<"\n";
     return;
   }
   cout<<"\n";
@@ -231,6 +235,7 @@ void Catalogue::Rechercher_trajet()
       nb_trajets_corrects++;
     }
     maillon_courant = maillon_courant->GetNext();
+    cout<<"\n";
   }
   cout<<"\n";
   cout<<"Nombre total de trajets : " << nb_trajets_corrects << endl;
