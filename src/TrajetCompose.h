@@ -16,6 +16,7 @@ using namespace std;
 //--------------------------------------------------- Interfaces utilisées
 #include "Trajet.h"
 #include "TrajetSimple.h"
+#include "ListeChainee.h"
 //------------------------------------------------------------- Constantes
 
 //------------------------------------------------------------------ Types
@@ -43,14 +44,27 @@ public:
     //
     // Contrat :
     //
-    // Appends a copy; a disconnected step is kept and displayed.
+
     void Ajouter_trajet(const TrajetSimple & trajet);
-    // Positions are one-based. Returns false if the position is invalid.
+    // type Méthode ( liste des paramètres );
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+
     bool Supprimer_trajet(int position, ModeSuppression mode);
-    // Returns a borrowed pointer, or nullptr if the position does not exist.
+    // type Méthode ( liste des paramètres );
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
+
     const Trajet * Rechercher_trajet(int position) const;
-    const string & GetVilleDep() const noexcept;
-    const string & GetVilleArr() const noexcept;
+    // type Méthode ( liste des paramètres );
+    // Mode d'emploi :
+    //
+    // Contrat :
+    //
 
     //-------------------------------------------- Constructeurs - destructeur
 
@@ -75,9 +89,7 @@ protected:
     //----------------------------------------------------- Méthodes protégées
 
     //----------------------------------------------------- Attributs protégés
-    TrajetSimple** morceaux;
-    int nbEtapes;
-    int capacite;
+    ListeChainee morceaux;
 
 //-------------------------------- Autres définitions dépendantes de <Trajet>
 };

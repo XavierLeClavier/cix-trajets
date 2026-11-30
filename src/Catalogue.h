@@ -50,7 +50,8 @@ public:
     // Contrat :
     //
 
-    Catalogue(const Catalogue &unCatalogue);
+    Catalogue(const Catalogue &unCatalogue) = delete; // on interdit les copie et les assignations (euh pour l'instant?)
+    Catalogue & operator=(const Catalogue &unCatalogue) = delete;
 
     virtual ~Catalogue();
     // Mode d'emploi :
@@ -66,7 +67,6 @@ protected:
 
     //----------------------------------------------------- Attributs protégés
     ListeChainee* trajets;
-    int nbTrajets;
     friend class ListeChainee;
 
 //-------------------------------- Autres définitions dépendantes de <Trajet>

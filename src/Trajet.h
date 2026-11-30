@@ -35,6 +35,8 @@ class Trajet
 public:
     //----------------------------------------------------- Méthodes publiques
     virtual void Afficher() const = 0;
+    virtual const string & GetVilleA() const noexcept;
+    virtual const string & GetVilleB() const noexcept;
     // type Méthode ( liste des paramètres );
     // Mode d'emploi :
     //

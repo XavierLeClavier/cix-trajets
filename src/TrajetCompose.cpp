@@ -28,48 +28,37 @@ using namespace std;
 // Contrat :
 //
 
-// affiche les étapes du trajet composé dans leur ordre d'ajout.
+// affiche les étapes du trajet composé dans leur ordre d'ajout
 void TrajetCompose::Afficher() const
 {
     cout << "TRAJET COMPOSE" << endl;
 
-    for (int i = 0; i < nbEtapes; i++)
+    int position = 1;
+    Maillon *courant = morceaux.GetHead();
+    while (courant != nullptr)
     {
-        
-        cout << "----- Etape " << i + 1 << " :  -----";
-        morceaux[i]->Afficher();
+        cout << "----- Etape " << position << " :  -----";
+        courant->GetTrajet()->Afficher();
+        courant = courant->GetNext();
+        ++position;
     }
 }
 
-// ajoute une copie du trajet et agrandit le tableau si nécessaire.
-// si la nouvelle étape ne commence pas à la destination précédente, elle
-// est tout de même ajoutée et l'incohérence est signalée à l'écran.
+// ajoute une copie du trajet et met à jour les villes de départ et d'arrivée
+// signale si la nouvelle étape ne commence pas à la destination précédente
 void TrajetCompose::Ajouter_trajet(const TrajetSimple & trajet)
 {
-    const bool coherent =
-        nbEtapes == 0 || morceaux[nbEtapes - 1]->GetVilleB() == trajet.GetVilleA();
+    Maillon *dernier = morceaux.GetLast();
+    const bool coherent = dernier == nullptr || dernier->GetTrajet()->GetVilleB() == trajet.GetVilleA(); // on check si le dernier morceaux du TC à une ville B correspondant au ville A
 
-    if (nbEtapes == capacite)
+    TrajetSimple *copie = new TrajetSimple(trajet);
+    morceaux.Ajouter(*copie);
+
+    if (dernier == nullptr)
     {
-        const int nouvelleCapacite = capacite == 0 ? 4 : capacite * 2;
-        TrajetSimple **nouveauxMorceaux =
-            new TrajetSimple *[static_cast<unsigned int>(nouvelleCapacite)];
-        for (int i = 0; i < nbEtapes; ++i)
-        {
-            nouveauxMorceaux[i] = morceaux[i];
-        }
-        delete[] morceaux;
-        morceaux = nouveauxMorceaux;
-        capacite = nouvelleCapacite;
+        villeA = morceaux.GetHead()->GetTrajet()->GetVilleA();
     }
-
-    if (nbEtapes == 0)
-    {
-        villeA = trajet.GetVilleA();
-    }
-
-    morceaux[nbEtapes++] = new TrajetSimple(trajet);
-    villeB = trajet.GetVilleB();
+    villeB = morceaux.GetLast()->GetTrajet()->GetVilleB();
 
     if (!coherent)
     {
@@ -78,11 +67,11 @@ void TrajetCompose::Ajouter_trajet(const TrajetSimple & trajet)
     }
 }
 
-// supprime l'étape indiquée et, selon le mode, celles qui la précèdent
-// ou la suivent. les étapes restantes sont décalées pour garder un tableau
-// compact, puis les villes de départ et d'arrivée sont recalculées.
+// supprime l'étape indiquée et, selon le mode, celles qui la précèdent ou la suivent
+// met à jour les villes de départ et d'arrivée et retourne false si la position est invalide
 bool TrajetCompose::Supprimer_trajet(int position, ModeSuppression mode)
 {
+    const int nbEtapes = morceaux.Taille();
     if (position < 1 || position > nbEtapes)
     {
         return false;
@@ -99,33 +88,30 @@ bool TrajetCompose::Supprimer_trajet(int position, ModeSuppression mode)
         fin = nbEtapes;
     }
 
-    const int anciensEtapes = nbEtapes;
+    Maillon *courant = morceaux.GetHead();
+    for (int i = 0; i < debut; ++i)
+    {
+        courant = courant->GetNext();
+    }
+
     for (int i = debut; i < fin; ++i)
     {
-        delete morceaux[i];
+        Maillon *suivant = courant->GetNext();
+        morceaux.Supprimer(courant->GetId());
+        courant = suivant;
     }
 
-    const int nombreSupprime = fin - debut;
-    for (int i = fin; i < anciensEtapes; ++i)
-    {
-        morceaux[debut + i - fin] = morceaux[i];
-    }
-
-    nbEtapes -= nombreSupprime;
-    for (int i = nbEtapes; i < anciensEtapes; ++i)
-    {
-        morceaux[i] = nullptr;
-    }
-
-    if (nbEtapes == 0)
+    Maillon *premier = morceaux.GetHead();
+    Maillon *dernier = morceaux.GetLast();
+    if (premier == nullptr)
     {
         villeA.clear();
         villeB.clear();
     }
     else
     {
-        villeA = morceaux[0]->GetVilleA();
-        villeB = morceaux[nbEtapes - 1]->GetVilleB();
+        villeA = premier->GetTrajet()->GetVilleA();
+        villeB = dernier->GetTrajet()->GetVilleB();
     }
 
     if (mode == ModeSuppression::Aucun)
@@ -135,48 +121,34 @@ bool TrajetCompose::Supprimer_trajet(int position, ModeSuppression mode)
     return true;
 }
 
-// renvoie l'étape à la position demandée, en comptant à partir de 1.
-// une position invalide ne désigne aucune étape.
+// retourne l'étape à la position demandée ou nullptr si la position est invalide
 const Trajet * TrajetCompose::Rechercher_trajet(int position) const
 {
-    if (position < 1 || position > nbEtapes)
+    if (position < 1 || position > morceaux.Taille())
     {
         return nullptr;
     }
-    return morceaux[position - 1];
-}
 
-const string & TrajetCompose::GetVilleDep() const noexcept
-{
-    TrajetSimple* first = morceaux[0];
-    return first->GetVilleA();
-
-}
-
-const string & TrajetCompose::GetVilleArr() const noexcept
-{
-    TrajetSimple* last = morceaux[nbEtapes - 1];
-    return last->GetVilleB();
+    Maillon *courant = morceaux.GetHead();
+    for (int i = 1; i < position; ++i)
+    {
+        courant = courant->GetNext();
+    }
+    return courant->GetTrajet();
 }
 
 //------------------------------------------------- Surcharge d'opérateurs
 
 //-------------------------------------------- Constructeurs - destructeur
 
-// initialise un trajet composé vide, sans tableau d'étapes alloué.
+// initialise un trajet composé vide
 TrajetCompose::TrajetCompose()
-    : morceaux(nullptr), nbEtapes(0), capacite(0)
 {
 }
 
-// libère chaque étape détenue par l'objet, puis le tableau qui les référence.
+// laisse la liste chaînée libérer ses éléments
 TrajetCompose::~TrajetCompose()
 {
-    for (int i = 0; i < nbEtapes; ++i)
-    {
-        delete morceaux[i];
-    }
-    delete[] morceaux;
 }
 
 //------------------------------------------------------------------ PRIVE
