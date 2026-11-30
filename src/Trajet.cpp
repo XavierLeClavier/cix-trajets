@@ -25,7 +25,15 @@ using namespace std;
 //----------------------------------------------------- Méthodes publiques
 // type Trajet::Méthode ( liste des paramètres )
 
+const string & Trajet::GetVilleA() const noexcept
+{
+    return villeA;
+}
 
+const string & Trajet::GetVilleB() const noexcept
+{
+    return villeB;
+}
 
 //-------------------------------------------- Constructeurs - destructeur
 

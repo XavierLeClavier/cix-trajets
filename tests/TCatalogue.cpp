@@ -1,21 +1,14 @@
 #include "Catalogue.h"
 
-static void testConstructeurDefaut1 ( )
+static void testCatalogueVide()
 {
-// Réalisation du premier test fonctionnel – Jeu d’essai
-// Avec une mise en évidence du résultat attendu (sous forme de commentaire)
-// Isolation de chaque test pour minimiser les effets de bords
-
-}
-// Autres tests du constructeur par défaut
-static void testConstructeurDefaut ( )
-{
-Catalogue catalogue1 = Catalogue();
-
+    Catalogue catalogue;
+    catalogue.Afficher();
+    catalogue.Supprimer_trajet();
 }
 
-int main ( )
+int main()
 {
-testConstructeurDefaut ( );
-return 0;
+    testCatalogueVide();
+    return 0;
 }
