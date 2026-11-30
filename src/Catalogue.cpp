@@ -68,6 +68,8 @@ void Catalogue::Afficher()
   cout << "+================================================+" << endl;
   cout << "| Nombre total de trajets : " << nbTrajets << endl;
   cout << "+================================================+" << endl;
+  cout<< "\n";
+
 }
 
 void Catalogue::Ajouter_trajet()
@@ -89,7 +91,6 @@ void Catalogue::Ajouter_trajet()
     TrajetSimple *TS = new TrajetSimple(ville_A, ville_B, ligne_t);
     trajets->Ajouter(*TS); // on déréférence le pointeur car c'est ce que le constructeur attend
     nbTrajets++;
-    cout << "Trajet ajouté \n";
   }
 
   else if (type == "C")
@@ -133,10 +134,12 @@ void Catalogue::Ajouter_trajet()
   }
   else
   { // mauvaise entrée
-    cout << "Veuillez insérer un type de trajet valide.";
+    cout << "Veuillez insérer un type de trajet valide.\n";
     return;
   }
-  cout<<"Votre nouveau trajet a bient été ajouté au Catalogue.";
+  cout<<"\n";
+  cout<<"Votre nouveau trajet a bient été ajouté au Catalogue.\n";
+  cout<<"\n";
 }
 
 void Catalogue::Supprimer_trajet()
@@ -150,9 +153,10 @@ void Catalogue::Supprimer_trajet()
   {
     this->Afficher();
     int indice_supp;
+    cout<<"\n";
     cout << "Entrez l'indice du trajet à supprimer parmis la liste ci-dessus : ";
     cin >> indice_supp;
-
+    cout<< "\n";
     if (indice_supp > nbTrajets)
     {
       cout << "Indice invalide\n";
@@ -196,8 +200,10 @@ void Catalogue::Rechercher_trajet()
   const Trajet *trajet_courant = nullptr;
   string ville_dep;
   string ville_arr;
+  cout<<"\n";
   cout<<"     Trajets correspondants à la recherche :" << endl;
   cout<< "---------------------------------------------------" <<endl;
+  cout<<"\n";
   for (int i = 1; i <= nbTrajets; i++)
   {
     trajet_courant = maillon_courant->GetTrajet();
@@ -226,6 +232,7 @@ void Catalogue::Rechercher_trajet()
     }
     maillon_courant = maillon_courant->GetNext();
   }
+  cout<<"\n";
   cout<<"Nombre total de trajets : " << nb_trajets_corrects << endl;
   cout<< "---------------------------------------------------" <<endl;
 }
