@@ -42,8 +42,8 @@ public:
     //
 
     void Afficher() const override;
-    const string & GetVilleA() const noexcept;
-    const string & GetVilleB() const noexcept;
+    const string & GetVilleA() const noexcept override;
+    const string & GetVilleB() const noexcept override;
     
     //-------------------------------------------- Constructeurs - destructeur
 
