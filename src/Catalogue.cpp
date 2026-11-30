@@ -76,6 +76,8 @@ void Catalogue::Afficher()
   cout << "+================================================+" << endl;
   cout << "| Nombre total de trajets : " << trajets->Taille() << endl;
   cout << "+================================================+" << endl;
+  cout<< "\n";
+
 }
 
 void Catalogue::Ajouter_trajet()
@@ -95,8 +97,8 @@ void Catalogue::Ajouter_trajet()
     getline(cin, ligne_t);
 
     TrajetSimple *TS = new TrajetSimple(ville_A, ville_B, ligne_t);
-    trajets->Ajouter(*TS);
-    cout << "Trajet ajouté \r\n";
+    trajets->Ajouter(*TS); // on déréférence le pointeur car c'est ce que le constructeur attend
+    nbTrajets++;
   }
 
   else if (type == "C")
@@ -140,16 +142,22 @@ void Catalogue::Ajouter_trajet()
     }
     else
     {
-      cout << "Nombre de trajets pas suffisant (doit être supérieur à 1 sinon Trajet Simple).\r\n";
+      cout<<"\n";
+      cout << "Nombre de trajets pas suffisant (doit être supérieur à 1 sinon Trajet Simple).\n";
+      cout<<"\n";
       return;
     }
   }
   else
   { // mauvaise entrée
-    cout << "Veuillez insérer un type de trajet valide.\r\n";
+    cout<<"\n";
+    cout << "Veuillez insérer un type de trajet valide.\n";
+    cout<<"\n";
     return;
   }
-  cout << "Votre nouveau trajet a bient été ajouté au Catalogue.\r\n";
+  cout<<"\n";
+  cout<<"Votre nouveau trajet a bient été ajouté au Catalogue.\n";
+  cout<<"\n";
 }
 
 void Catalogue::Supprimer_trajet()
@@ -160,24 +168,23 @@ void Catalogue::Supprimer_trajet()
     cout << "Le catalogue est vide.\r\n";
     return;
   }
-
-  this->Afficher();
-  int indice_supp;
-  cout << "Entrez l'indice du trajet à supprimer parmis la liste ci-dessus : ";
-  if (!(cin >> indice_supp))
+  else
   {
-    cin.clear();
-    viderFinDeLigne();
-    cerr << "Indice invalide\r\n";
-    return;
-  }
-  viderFinDeLigne();
-
-  if (indice_supp < 1 || indice_supp > nombreTrajets)
-  {
-    cout << "Indice invalide\r\n";
-    return;
-  }
+    this->Afficher();
+    int indice_supp;
+    cout<<"\n";
+    cout << "Entrez l'indice du trajet à supprimer parmis la liste ci-dessus : ";
+    cin >> indice_supp;
+    cout<< "\n";
+    if (indice_supp > nbTrajets)
+    {
+      cout << "Indice invalide\n";
+      return;
+    }
+    else
+    {
+      // on libère la mémoire du Maillon, qui va elle même libérer la mémoire de Trajet par son destructeur
+      trajets->Supprimer(indice_supp);
 
   Maillon *maillon_courant = trajets->GetHead();
   for (int position = 1; position < indice_supp; position++)
@@ -200,21 +207,45 @@ void Catalogue::Rechercher_trajet()
   cout << "Ville d'arrivée : ";
   getline(cin, ville_B);
   Maillon *maillon_courant = trajets->GetHead();
-  cout << "     Trajets correspondants à la recherche :" << endl;
-  cout << "---------------------------------------------------" << endl;
-  while (maillon_courant != nullptr)
+  const Trajet *trajet_courant = nullptr;
+  string ville_dep;
+  string ville_arr;
+  cout<<"\n";
+  cout<<"     Trajets correspondants à la recherche :" << endl;
+  cout<< "---------------------------------------------------" <<endl;
+  cout<<"\n";
+  for (int i = 1; i <= nbTrajets; i++)
   {
-    const Trajet *trajet_courant = maillon_courant->GetTrajet();
-    if (trajet_courant->GetVilleA() == ville_A &&
-        trajet_courant->GetVilleB() == ville_B)
+    trajet_courant = maillon_courant->GetTrajet();
+    if (typeid(*trajet_courant) == typeid(TrajetSimple))
+    {
+      const TrajetSimple *ts_courant = dynamic_cast<const TrajetSimple *>(trajet_courant);
+      // nécessité de changer le type du pointeur pour pouvoir utiliser GetVilleA qui est une classe de TrajetSimple
+      if (ts_courant != nullptr)
+      {
+        ville_dep = ts_courant->GetVilleA();
+        ville_arr = ts_courant->GetVilleB();
+      }
+    }
+    else if (typeid(*trajet_courant) == typeid(TrajetCompose))
+    {
+      const TrajetCompose *tc_courant = dynamic_cast<const TrajetCompose *>(trajet_courant);
+      ville_dep = tc_courant->GetVilleDep();
+      ville_arr = tc_courant->GetVilleArr();
+    }
+
+    
+    if((ville_dep == ville_A) and (ville_arr == ville_B))
     {
       trajet_courant->Afficher();
       nb_trajets_corrects++;
     }
     maillon_courant = maillon_courant->GetNext();
+    cout<<"\n";
   }
-  cout << "Nombre total de trajets : " << nb_trajets_corrects << endl;
-  cout << "---------------------------------------------------" << endl;
+  cout<<"\n";
+  cout<<"Nombre total de trajets : " << nb_trajets_corrects << endl;
+  cout<< "---------------------------------------------------" <<endl;
 }
 
 //------------------------------------------------- Surcharge d'opérateurs
