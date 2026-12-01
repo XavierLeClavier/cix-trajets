@@ -2,8 +2,16 @@
 #include "Catalogue.h"
 
 #include <iostream>
-#include <limits>
 using namespace std;
+
+static void viderFinDeLigne()
+{
+    // vide le reste de la ligne
+    char caractere;
+    while (cin.get(caractere) && caractere != '\n')
+    {
+    }
+}
 
 int main()
 {
@@ -21,8 +29,23 @@ int main()
         cout << "\t0: Quitter\r\n";
 
         int choix;
-        cin >> choix;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        if (!(cin >> choix))
+        {
+            if (cin.eof())
+            {
+                break;
+            }
+            if (cin.bad())
+            {
+                return 1;
+            }
+            cin.clear();
+            viderFinDeLigne();
+            cout << "Choix incorrect\r\n";
+            continue;
+        }
+        viderFinDeLigne();
+
         switch (choix)
         {
         case 0:

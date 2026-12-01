@@ -48,10 +48,6 @@ public:
     //
     ListeChainee(const ListeChainee & _liste_chainee );
     ListeChainee & operator=(const ListeChainee & _liste_chainee);
-    // Mode d'emploi :
-    //
-    // Contrat :
-    // constructeur de copie
     virtual ~ListeChainee();
     // Mode d'emploi :
     //
@@ -65,7 +61,7 @@ protected:
     //----------------------------------------------------- Attributs protégés
   Maillon *head;
   Maillon *last;
-  int size; //à quoi sert cet attribut ? on ne l'utilise jamais vu qu'on utilise nbTrajet dans catalogue
+  int size; // nombre de maillons dans la liste
 
 };
 

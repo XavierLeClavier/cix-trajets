@@ -134,7 +134,10 @@ void Catalogue::Ajouter_trajet()
         cout << "Ligne de transport : ";
         getline(cin, ligne_t);
         TrajetSimple TS(ville_A, ville_B, ligne_t);
-        TC->Ajouter_trajet(TS);
+        if (!TC->Ajouter_trajet(TS))
+        {
+          cerr << "Attention : le trajet composé n'est pas continu." << endl;
+        }
       }
       trajets->Ajouter(*TC);
     }
@@ -185,10 +188,13 @@ void Catalogue::Supprimer_trajet()
     maillon_courant = maillon_courant->GetNext();
   }
 
+  const Trajet *trajet_supprime = maillon_courant->GetTrajet();
   if (!trajets->Supprimer(maillon_courant->GetId()))
   {
     cerr << "Impossible de supprimer le trajet sélectionné\r\n";
+    return;
   }
+  delete trajet_supprime;
 }
 
 void Catalogue::Rechercher_trajet()
@@ -236,6 +242,12 @@ Catalogue::~Catalogue()
 #ifdef MAP
   cout << "Appel au destructeur de <Catalogue>" << endl;
 #endif
+  Maillon *maillon_courant = trajets->GetHead();
+  while (maillon_courant != nullptr)
+  {
+    delete maillon_courant->GetTrajet();
+    maillon_courant = maillon_courant->GetNext();
+  }
   delete trajets;
 } //----- Fin de ~Catalogue
 //------------------------------------------------------------------ PRIVE

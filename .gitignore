@@ -1,9 +1,11 @@
 #ignore les éxecutables
 *.o
+*.d
 TCatalogue
 TTRajet
 TTrajetCompose
 TTrajetCompose
+TTrajetSimple
 TListeChainee
 TMaillon
 cix-trajet

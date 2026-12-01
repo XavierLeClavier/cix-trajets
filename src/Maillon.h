@@ -72,7 +72,7 @@ protected:
 
     //----------------------------------------------------- Attributs protégés
     int id;
-    // The referenced Trajet must outlive this node and any list containing it.
+    // le trajet doit vivre plus longtemps que les maillons qui le référencent
     const Trajet * trajet;
     Maillon * next;
 
