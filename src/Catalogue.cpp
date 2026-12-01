@@ -197,29 +197,137 @@ void Catalogue::Supprimer_trajet()
   delete trajet_supprime;
 }
 
-void Catalogue::Rechercher_trajet()
+// garde un trajet et le chemin qui le précède pendant la recherche
+struct EtapeRecherche
 {
-  int nb_trajets_corrects = 0;
+  const Trajet *trajet;
+  const EtapeRecherche *precedente;
+};
+
+// vérifie si une ville apparaît déjà dans le chemin
+bool villeDejaVisitee(const EtapeRecherche *chemin, const string &villeDepart,
+                      const string &ville)
+{
+  // empêche de revenir à la ville de départ
+  if (ville == villeDepart)
+  {
+    return true;
+  }
+
+  // vérifie les villes d'arrivée des trajets déjà choisis
+  while (chemin != nullptr)
+  {
+    if (chemin->trajet->GetVilleB() == ville)
+    {
+      return true;
+    }
+    chemin = chemin->precedente;
+  }
+  return false;
+}
+
+// affiche les étapes dans l'ordre du départ vers l'arrivée
+void afficherChemin(const EtapeRecherche *chemin, int numero)
+{
+  if (chemin != nullptr)
+  {
+    afficherChemin(chemin->precedente, numero - 1);
+    cout << "Trajet " << numero << " :" << endl;
+    chemin->trajet->Afficher();
+  }
+}
+
+void chercherParcours(const ListeChainee &catalogue, const string &villeCourante,
+                      const string &villeDepart, const string &villeArrivee,
+                      int maxTrajets, int nbTrajets, const EtapeRecherche *chemin,
+                      int &nbPropositions)
+{
+  /*
+  Mode d'emploi :
+    &catalogue : contient les trajets à tester
+    &villeCourante : ville depuis laquelle la recherche continue
+    &villeDepart : ville de départ, qui ne peut pas être revisitée
+    &villeArrivee : destination recherchée
+    maxTrajets : nombre maximal de trajets à utiliser
+    nbTrajets : nombre de trajets déjà utilisés dans le chemin
+    *chemin : étapes déjà choisies avant la ville courante
+    &nbPropositions : compteur des chemins trouvés, mis à jour pendant la recherche
+    
+  Contrat :
+    explore récursivement les trajets du catalogue en profondeur depuis la ville courante
+    chaque trajet possible est ajouté temporairement au chemin avant de continuer
+    la recherche s'arrête à la destination ou quand le nombre maximal de trajets est atteint
+    les villes déjà visitées sont ignorées et chaque chemin complet trouvé est affiché
+  */
+
+  // affiche le chemin complet quand la destination est atteinte
+  if (villeCourante == villeArrivee)
+  {
+    if (nbTrajets > 0)
+    {
+      ++nbPropositions;
+      cout << "\nProposition " << nbPropositions << " :" << endl;
+      afficherChemin(chemin, nbTrajets);
+    }
+    return;
+  }
+
+  // arrête la recherche quand la limite est atteinte
+  if (nbTrajets >= maxTrajets)
+  {
+    return;
+  }
+
+  // essaie chaque trajet du catalogue depuis la ville courante
+  Maillon *maillonCourant = catalogue.GetHead();
+  while (maillonCourant != nullptr)
+  {
+    const Trajet *trajetCourant = maillonCourant->GetTrajet();
+    // garde les trajets qui partent d'ici sans revisiter une ville
+    if (trajetCourant->GetVilleA() == villeCourante &&
+        !villeDejaVisitee(chemin, villeDepart, trajetCourant->GetVilleB()))
+    {
+      // ajoute temporairement le trajet puis poursuit depuis son arrivée
+      const EtapeRecherche etapeCourante = {trajetCourant, chemin};
+      chercherParcours(catalogue, trajetCourant->GetVilleB(), villeDepart,
+                       villeArrivee, maxTrajets, nbTrajets + 1,
+                       &etapeCourante, nbPropositions);
+    }
+    maillonCourant = maillonCourant->GetNext();
+  }
+}
+
+// lit la recherche et lance le parcours limité du catalogue
+void Catalogue::Rechercher_trajet(int maxTrajets)
+{
+  // refuse une limite qui ne permet aucun trajet
+  if (maxTrajets < 1)
+  {
+    cerr << "Le nombre maximal de trajets doit être supérieur à zéro.\r\n";
+    return;
+  }
+
+  // récupère les deux villes demandées
   string ville_A, ville_B;
   cout << "Ville de départ : ";
   getline(cin, ville_A);
   cout << "Ville d'arrivée : ";
   getline(cin, ville_B);
-  Maillon *maillon_courant = trajets->GetHead();
+
+  int nbPropositions = 0;
+
+  // démarre avec un chemin vide depuis la ville de départ
   cout << "     Trajets correspondants à la recherche :" << endl;
   cout << "---------------------------------------------------" << endl;
-  while (maillon_courant != nullptr)
+  chercherParcours(*trajets, ville_A, ville_A, ville_B, maxTrajets, 0,
+                   nullptr, nbPropositions);
+
+  // signale l'absence de proposition
+  if (nbPropositions == 0)
   {
-    const Trajet *trajet_courant = maillon_courant->GetTrajet();
-    if (trajet_courant->GetVilleA() == ville_A &&
-        trajet_courant->GetVilleB() == ville_B)
-    {
-      trajet_courant->Afficher();
-      nb_trajets_corrects++;
-    }
-    maillon_courant = maillon_courant->GetNext();
+    cout << "Aucun trajet correspondant à la recherche." << endl;
   }
-  cout << "Nombre total de trajets : " << nb_trajets_corrects << endl;
+  cout << "Nombre total de propositions : " << nbPropositions << endl;
   cout << "---------------------------------------------------" << endl;
 }
 

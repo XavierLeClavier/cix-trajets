@@ -21,7 +21,7 @@ TER 5069
 2
 S
 Lyon
-Aix-en-Provence
+Aix-En-Provence
 TER 6767
 2
 S
@@ -67,3 +67,45 @@ TGV 1560
 Paris
 Nantes
 TER 4800
+2
+S
+Paris
+Lyon
+TGV 1000000
+2
+S
+Paris
+Nantes
+Avion A380 (c'est de l'abus de prendre l'avion quand même)
+2
+S
+Nantes
+Brest
+Blablacar avec un inconnu (qui jouait dans un club de rock donc il a des histoires à raconter)
+2
+C
+3
+Aix-En-Provence
+Marseille
+TER 5600
+Marseille
+Toulon
+Bus 18
+Toulon
+Nice
+Bâteau mouche (c'est la classe un peu)
+2
+S
+Montélimar
+Nice
+Bus 780
+2
+S
+Paris
+Nice
+Avion A3800 (pas écolo du tout)
+2
+S
+Paris
+Brest
+En patisserie (en fait la blague c'est que Paris-Brest c'est une patisserie en fait)
