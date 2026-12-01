@@ -44,9 +44,8 @@ void TrajetCompose::Afficher() const
     }
 }
 
-// ajoute une copie du trajet et met à jour les villes de départ et d'arrivée
-// signale si la nouvelle étape ne commence pas à la destination précédente
-void TrajetCompose::Ajouter_trajet(const TrajetSimple & trajet)
+// ajoute une copie du trajet et retourne false si l'étape est discontinue
+bool TrajetCompose::Ajouter_trajet(const TrajetSimple & trajet)
 {
     Maillon *dernier = morceaux.GetLast();
     const bool coherent = dernier == nullptr || dernier->GetTrajet()->GetVilleB() == trajet.GetVilleA(); // on check si le dernier morceaux du TC à une ville B correspondant au ville A
@@ -62,9 +61,10 @@ void TrajetCompose::Ajouter_trajet(const TrajetSimple & trajet)
 
     if (!coherent)
     {
-        cout << "Attention : le trajet composé n'est pas continu." << endl;
-        Afficher();
+        return false;
     }
+
+    return true;
 }
 
 // supprime l'étape indiquée et, selon le mode, celles qui la précèdent ou la suivent
@@ -97,7 +97,9 @@ bool TrajetCompose::Supprimer_trajet(int position, ModeSuppression mode)
     for (int i = debut; i < fin; ++i)
     {
         Maillon *suivant = courant->GetNext();
+        const Trajet *trajet_supprime = courant->GetTrajet();
         morceaux.Supprimer(courant->GetId());
+        delete trajet_supprime;
         courant = suivant;
     }
 
@@ -112,6 +114,17 @@ bool TrajetCompose::Supprimer_trajet(int position, ModeSuppression mode)
     {
         villeA = premier->GetTrajet()->GetVilleA();
         villeB = dernier->GetTrajet()->GetVilleB();
+    }
+
+    Maillon *etape = morceaux.GetHead();
+    while (etape != nullptr && etape->GetNext() != nullptr)
+    {
+        if (etape->GetTrajet()->GetVilleB() != etape->GetNext()->GetTrajet()->GetVilleA())
+        {
+            cout << "Attention : le trajet composé n'est pas continu." << endl;
+            break;
+        }
+        etape = etape->GetNext();
     }
 
     if (mode == ModeSuppression::Aucun)
@@ -146,9 +159,15 @@ TrajetCompose::TrajetCompose()
 {
 }
 
-// laisse la liste chaînée libérer ses éléments
+// libère les copies des étapes du trajet composé
 TrajetCompose::~TrajetCompose()
 {
+    Maillon *etape = morceaux.GetHead();
+    while (etape != nullptr)
+    {
+        delete etape->GetTrajet();
+        etape = etape->GetNext();
+    }
 }
 
 //------------------------------------------------------------------ PRIVE

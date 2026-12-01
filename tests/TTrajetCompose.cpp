@@ -25,22 +25,47 @@ TrajetSimple trajetSimple3 = TrajetSimple("Toulouse", "Lyon", "Bus69"); //non
 TrajetSimple trajetSimple4 = TrajetSimple("Perpignan", "Lyon", "Bus69"); // oui
 
 TrajetCompose tc1 = TrajetCompose();
+bool erreur = false;
 tc1.Ajouter_trajet(trajetSimple1);
 tc1.Ajouter_trajet(trajetSimple2);
 tc1.Ajouter_trajet(trajetSimple3);
 
+TrajetSimple trajetDiscontinu = TrajetSimple("Oslo", "Bergen", "Bus70");
+if (tc1.Ajouter_trajet(trajetDiscontinu))
+{
+    cerr << "Erreur : le trajet discontinu devrait signaler une incohérence" << endl;
+    erreur = true;
+}
+
+if (tc1.GetVilleB() != "Bergen" || tc1.Rechercher_trajet(4) == nullptr)
+{
+    cerr << "Erreur : le trajet discontinu devrait être conservé" << endl;
+    erreur = true;
+}
+
+if (!tc1.Supprimer_trajet(2, TrajetCompose::ModeSuppression::Aucun))
+{
+    cerr << "Erreur : la suppression d'une étape valide a échoué" << endl;
+    erreur = true;
+}
+
+if (tc1.Rechercher_trajet(2) == nullptr || tc1.Rechercher_trajet(3) == nullptr)
+{
+    cerr << "Erreur : les autres étapes devraient être conservées" << endl;
+    erreur = true;
+}
+
 cout << tc1.GetVilleA() << endl;
 cout << tc1.GetVilleB() << endl;
 
-bool erreur = false;
 if (tc1.GetVilleA() != "Perpignan")
 {
     cerr << "Erreur : ville de départ attendue, Perpignan" << endl;
     erreur = true;
 }
-if (tc1.GetVilleB() != "Lyon")
+if (tc1.GetVilleB() != "Bergen")
 {
-    cerr << "Erreur : ville d'arrivée attendue, Lyon" << endl;
+    cerr << "Erreur : ville d'arrivée attendue, Bergen" << endl;
     erreur = true;
 }
 if (tc1.Rechercher_trajet(2) == nullptr)
@@ -54,14 +79,14 @@ if (!tc1.Supprimer_trajet(1, TrajetCompose::ModeSuppression::Precedents))
     cerr << "Erreur : la suppression du premier trajet a échoué" << endl;
     erreur = true;
 }
-if (tc1.GetVilleA() != "Grenoble")
+if (tc1.GetVilleA() != "Toulouse")
 {
-    cerr << "Erreur : ville de départ attendue après suppression, Grenoble" << endl;
+    cerr << "Erreur : ville de départ attendue après suppression, Toulouse" << endl;
     erreur = true;
 }
-if (tc1.GetVilleB() != "Lyon")
+if (tc1.GetVilleB() != "Bergen")
 {
-    cerr << "Erreur : ville d'arrivée attendue après suppression, Lyon" << endl;
+    cerr << "Erreur : ville d'arrivée attendue après suppression, Bergen" << endl;
     erreur = true;
 }
 
@@ -70,9 +95,9 @@ if (!tc1.Supprimer_trajet(2, TrajetCompose::ModeSuppression::Suivants))
     cerr << "Erreur : la suppression des trajets suivants a échoué" << endl;
     erreur = true;
 }
-if (tc1.GetVilleB() != "Toulouse")
+if (tc1.GetVilleB() != "Lyon")
 {
-    cerr << "Erreur : ville d'arrivée attendue après suppression, Toulouse" << endl;
+    cerr << "Erreur : ville d'arrivée attendue après suppression, Lyon" << endl;
     erreur = true;
 }
 
@@ -97,6 +122,6 @@ if (tc1.Rechercher_trajet(1) != nullptr)
     erreur = true;
 }
 
-return 0;
+return erreur ? 1 : 0;
 
 }

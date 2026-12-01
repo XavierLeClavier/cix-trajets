@@ -45,7 +45,7 @@ public:
     // Contrat :
     //
 
-    void Ajouter_trajet(const TrajetSimple & trajet);
+    bool Ajouter_trajet(const TrajetSimple & trajet);
     // type Méthode ( liste des paramètres );
     // Mode d'emploi :
     //

@@ -95,7 +95,6 @@ Maillon::~Maillon()
 #ifdef MAP
     cout << "Appel au destructeur de <Maillon>" << endl;
 #endif
-    delete trajet;
     delete next;
 } //----- Fin de ~Maillon
 

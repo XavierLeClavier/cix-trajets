@@ -1,0 +1,69 @@
+2
+S
+Lyon
+Paris
+TER 3800
+2
+S
+Lyon
+Paris
+TER 4500
+2
+S
+Lyon
+Dijon
+TER 560
+2
+S
+Lyon
+Roubaix
+TER 5069
+2
+S
+Lyon
+Aix-en-Provence
+TER 6767
+2
+S
+Lyon
+Saint-Etienne
+TER 15000
+2
+S
+Lyon
+Villeurbanne
+Métro A
+2
+S
+Chaponost
+Villeurbanne
+Métro B
+2
+S
+Villeurbanne
+Vaulx-En-Velin
+Métro A
+2
+C
+3
+Lyon
+Montélimar
+TGV 450
+Montélimar
+Marseille
+TGV 136
+Marseille
+Toulon
+TER 3800
+2
+C
+3
+Lyon
+Dijon
+TGV 5450
+Dijon
+Paris
+TGV 1560
+Paris
+Nantes
+TER 4800
