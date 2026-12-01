@@ -31,7 +31,7 @@ using namespace std;
 
 void TrajetSimple::Afficher() const
 {
-    cout << "TRAJET SIMPLE" << endl;
+    cout << "TRAJET SIMPLE (" << villeA << " -> " << villeB << ")" << endl;
     cout << "    Depart  : " << villeA << endl;
     cout << "    Arrivee : " << villeB << endl;
     cout << "    Ligne de transport : " << ligne_t << endl;

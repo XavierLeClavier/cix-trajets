@@ -31,7 +31,7 @@ using namespace std;
 // affiche les étapes du trajet composé dans leur ordre d'ajout
 void TrajetCompose::Afficher() const
 {
-    cout << "TRAJET COMPOSE" << endl;
+    cout << "TRAJET COMPOSE (" << villeA << " -> " << villeB << ")" << endl;
 
     int position = 1;
     Maillon *courant = morceaux.GetHead();

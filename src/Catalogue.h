@@ -40,7 +40,8 @@ public:
     //
     void Ajouter_trajet();
     void Supprimer_trajet();
-    void Rechercher_trajet();
+    // affiche les chemins contenant au plus maxTrajets entrées du catalogue
+    void Rechercher_trajet(int maxTrajets = 4);
 
     //-------------------------------------------- Constructeurs - destructeur
 
